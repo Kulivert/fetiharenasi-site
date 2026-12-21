@@ -72,10 +72,15 @@ footer nav a:hover{color:var(--tx)}
    <h1>Sorularla <span>savaş</span>,<br>haritaya hükmet.</h1>
    <p class="lead">Türkiye haritası üzerinde sorulara cevap ver, bölgeleri ele geçir ve rakiplerini alt et. Botlara karşı ya da online rakiplerle oyna.</p>
    <div class="stores">
-    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.kulivert.fetiharenasi" rel="noopener">
+    <!-- 1 Ocak 2027'ye kadar basılamaz; o an aşağıdaki betik bağlantıyı açar. Yayın gecikirse tarihi ve etiketi değiştir. -->
+    <a class="btn soon" id="gplay" aria-disabled="true" rel="noopener">
+     <span class="tag">1 Ocak</span>
      <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00A0FF" d="M48 59.49v393a4.33 4.33 0 007.37 3.07L260 256 55.37 56.42A4.33 4.33 0 0048 59.49z"/><path fill="#00E37A" d="M345.8 174L89.22 32.64l-.16-.09c-4.42-2.4-8.62 3.58-5 7.06l201.13 192.32z"/><path fill="#FF3A44" d="M84.08 472.39c-3.64 3.48.56 9.46 5 7.06l.16-.09L345.8 338l-60.61-57.95z"/><path fill="#FFCE00" d="M449.38 231l-71.65-39.46L310.36 256l67.37 64.43L449.38 281c19.49-10.77 19.49-39.23 0-50z"/></svg>
      <span><small>Şuradan edinin</small><b>Google Play</b></span>
     </a>
+    <script>
+    if(Date.now()>=Date.parse("2027-01-01T00:00:00+03:00")){var g=document.getElementById("gplay");g.href="https://play.google.com/store/apps/details?id=com.kulivert.fetiharenasi";g.className="btn play";g.removeAttribute("aria-disabled");g.querySelector(".tag").remove()}
+    </script>
     <div class="btn soon" aria-disabled="true">
      <span class="tag">Yakında</span>
      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.3 5.5 8.2 4.7 9.6c-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.1 5.5c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.6-1.3z"/></svg>
