@@ -18,7 +18,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Fetih Arenası">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fetih Arenası","alternateName":["Fetih Arenasi","fetiharenasi.com"],"url":"https://fetiharenasi.com/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Fetih Arenası","alternateName":["Fetih Arenasi","Fetih Arena"],"url":"https://fetiharenasi.com/","image":"https://fetiharenasi.com/icon-512.png","inLanguage":"tr","gamePlatform":["Android"],"applicationCategory":"Game","genre":["Bilgi yarışması","Strateji"],"description":"Türkiye haritası üzerinde sorulara cevap vererek bölge ele geçirdiğin strateji ve bilgi oyunu."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Fetih Arenası","alternateName":["Fetih Arenasi","Fetih Arena"],"url":"https://fetiharenasi.com/","image":"https://fetiharenasi.com/icon-512.png","inLanguage":"tr","gamePlatform":["Android","Web"],"applicationCategory":"Game","genre":["Bilgi yarışması","Strateji"],"description":"Türkiye haritası üzerinde sorulara cevap vererek bölge ele geçirdiğin strateji ve bilgi oyunu."}</script>
 <style>
 :root{--bg:#0d2a42;--card:#123857;--tx:#e9f1f8;--mut:#a9c0d3;--ac:#ffd54a;--ln:#ffffff22}
 *{box-sizing:border-box}
@@ -47,6 +47,8 @@ a{color:#9fd8ff}
 .btn.soon>span:not(.tag){opacity:.7}
 .btn.soon>svg{opacity:.7}
 .btn.soon .tag{position:absolute;top:-9px;right:12px;background:var(--ac);color:#10283c;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px}
+.btn.web{background:linear-gradient(180deg,#34b866,#1f9d4d);border:1px solid #6fe39a;color:#fff}
+.btn.web:hover{transform:translateY(-2px);border-color:#fff}
 .art{display:flex;justify-content:center}
 .art img{width:min(300px,70vw);height:auto;border-radius:56px;box-shadow:0 24px 70px #0008,0 0 0 1px #ffffff22}
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 10px}
@@ -72,6 +74,10 @@ footer nav a:hover{color:var(--tx)}
    <h1>Sorularla <span>savaş</span>,<br>haritaya hükmet.</h1>
    <p class="lead">Türkiye haritası üzerinde sorulara cevap ver, bölgeleri ele geçir ve rakiplerini alt et. Botlara karşı ya da online rakiplerle oyna.</p>
    <div class="stores">
+    <a class="btn web" href="/oyna/">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="M10.3 7.9v5.2l4.3-2.6z" fill="currentColor"/></svg>
+     <span><small>İndirmeden oyna</small><b>Tarayıcıdan Devam Et</b></span>
+    </a>
     <!-- 1 Ocak 2027'ye kadar basılamaz; o an aşağıdaki betik bağlantıyı açar. Yayın gecikirse tarihi ve etiketi değiştir. -->
     <a class="btn soon" id="gplay" aria-disabled="true" rel="noopener">
      <span class="tag">Çok yakında</span>

@@ -1,0 +1,233 @@
+(function(){
+if(window.FA_SRV)return;
+const URL_="https://qggjowbuskkzjghblkwh.supabase.co",KEY="sb_publishable_1b_MbIV0D2BtF6WMCRyMGw_mDVtu81R";
+const remOn=()=>{try{return localStorage.getItem("fa_rem")!=="0"}catch(e){return true}};
+const FAST={getItem:k=>{try{const a=localStorage.getItem(k),c=sessionStorage.getItem(k);return remOn()?(a!=null?a:c):(c!=null?c:a)}catch(e){return null}},setItem:(k,v)=>{try{if(remOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){__ce(e)}},removeItem:k=>{try{localStorage.removeItem(k)}catch(e){__ce(e)}try{sessionStorage.removeItem(k)}catch(e){__ce(e)}}};
+const GCID="627548957052-g89p14r7ols6kq17o1gmecfobnbme9cr.apps.googleusercontent.com";
+let OAE=(()=>{try{const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),g=q.get("gg");if(g==="1")localStorage.setItem("fa_gg","1");else if(g==="0")localStorage.removeItem("fa_gg");const c=h.get("error_code")||q.get("error_code")||h.get("error")||q.get("error");if(!c&&g==null)return null;history.replaceState(null,"",location.pathname+(c?"":location.hash));return c?{c,d:h.get("error_description")||q.get("error_description")||""}:null}catch(e){return null}})();
+window.__faST=FAST;window.faSetRem=v=>{try{localStorage.setItem("fa_rem",v?"1":"0")}catch(e){__ce(e)}};
+let sb=null;
+const cli=()=>{if(sb)return sb;if(!window.supabase||!window.supabase.createClient)throw new Error("Sunucu kitaplığı yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.");sb=window.supabase.createClient(URL_,KEY,{auth:{storage:FAST,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},realtime:{heartbeatIntervalMs:15000,timeout:15000}});try{sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user?ses.user.id:null;if(window.__au!==undefined&&window.__au!==u){try{window.walReset&&window.walReset()}catch(e){__ce(e)}}window.__au=u})}catch(e){__ce(e)}return sb};
+const ok=r=>{if(r&&r.error)throw netErr(r.error)?new Error(NETMSG):r.error;return r?r.data:null};
+const sess=async()=>{const r=await cli().auth.getSession();return r&&r.data&&r.data.session||null};
+window.setTimeout(async()=>{try{if(localStorage.getItem("fa_rem")==="0"){const s=await sess();if(!s){localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","");window.acctDraw&&acctDraw()}}}catch(e){__ce(e)}},900);
+const uid=async()=>{const s=await sess();if(!s)throw new Error("Giriş yapılmamış");return s.user.id};
+const tr=m=>{m=String(m||"");if(netErr(m))return NETMSG;const t={"Invalid login credentials":"E-posta veya şifre yanlış.","Email not confirmed":"E-postanı doğrulaman gerekiyor. Gelen kutundaki bağlantıya tıkla.","User already registered":"Bu e-posta zaten kayıtlı. Giriş yapmayı dene.","Password should be at least 6 characters":"Şifre en az 6 karakter olmalı.","New password should be different":"Yeni şifre eskisinden farklı olmalı.","Unable to validate email address: invalid format":"E-posta adresi geçersiz.","Token has expired or is invalid":"Kod yanlış veya süresi dolmuş.","Failed to fetch":NETMSG,"Token has expired":"Kodun süresi dolmuş. Yeni kod iste.","Signups not allowed":"Yeni kayıtlar şu an kapalı.","Email address":"E-posta adresi geçersiz veya kullanılamıyor.","Error sending":"E-posta gönderilemedi. Biraz sonra tekrar dene."};for(const k in t)if(m.includes(k))return t[k];const w=m.match(/after (\d+) seconds?/i);if(w)return"Güvenlik nedeniyle yeni istek için "+w[1]+" saniye beklemelisin.";
+ if(/email rate limit|rate limit|too many requests|over_.*rate/i.test(m))return"Kısa sürede çok fazla e-posta istedin. Birkaç dakika bekleyip tekrar dene.";return m};
+const FE={misafir_yasak:"Misafir hesabıyla arkadaş eklenemez. Önce hesabını Google'a bağla.",bulunamadi:"Bu kullanıcı adıyla oyuncu bulunamadı.",kendin:"Kendini ekleyemezsin.",zaten:"Zaten arkadaşsınız.",bekliyor:"İstek zaten gönderilmiş, yanıt bekleniyor.",cok_fazla:"Çok fazla istek gönderdin. Biraz sonra tekrar dene.",engelli:"Bu oyuncuyu engelledin. İstek göndermek için önce Ayarlar > Engellenenler bölümünden engeli kaldır.",giris:"Giriş yapman gerekir.",nick_alinmis:"Bu kullanıcı adı alınmış. Başka bir ad dene.",nick_kisa:"Kullanıcı adı en az 3 karakter olmalı.",nick_uzun:"Kullanıcı adı en fazla 14 karakter olmalı."};
+const fe=e=>{if(netErr(e))return new Error(NETMSG);const m=String(e&&e.message||e||"");for(const k in FE)if(m.indexOf(k)>=0)return new Error(FE[k]);if(/function|schema cache|not find|404/i.test(m))return new Error("Bu özellik için Supabase kurulumu eksik (son SQL dosyası çalıştırılmamış).");return new Error(m)};
+const nk=u=>{try{const v=(u.user_metadata&&u.user_metadata.nick)||(gHas(u)?"":String(u.email||"").split("@")[0]);if(v)localStorage.setItem("fa_nick",v);else localStorage.removeItem("fa_nick")}catch(e){__ce(e)}};
+const wipe=()=>{try{["fa_nick","fa_sess","fa_look","fa_wal"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("fa_adm","")}catch(e){__ce(e)}try{window.walReset&&window.walReset()}catch(e){__ce(e)}try{window.meReset&&window.meReset()}catch(e){__ce(e)}};
+const GDOM="@misafir.fetiharenasi.app",gEm=n=>"m-"+[...new TextEncoder().encode(String(n).trim().toLocaleLowerCase("tr"))].map(b=>b.toString(16).padStart(2,"0")).join("")+GDOM;
+const GK="fa_guest",gSv=()=>{try{const o=JSON.parse(localStorage.getItem(GK)||"null");return o&&typeof o.n==="string"&&typeof o.p==="string"?o:null}catch(e){return null}},gSvSet=o=>{try{o?localStorage.setItem(GK,JSON.stringify(o)):localStorage.removeItem(GK)}catch(e){__ce(e)}},gRnd=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return[...a].map(b=>b.toString(16).padStart(2,"0")).join("")};
+const gId=u=>(u&&Array.isArray(u.identities)&&u.identities.find(i=>i.provider==="google"))||null;
+const gHas=u=>!!u&&(!!gId(u)||!!(u.app_metadata&&Array.isArray(u.app_metadata.providers)&&u.app_metadata.providers.includes("google")));
+const gNat=()=>!!(window.FetihNative&&typeof window.FetihNative.gsi==="function");
+const gMode=()=>{if(!GCID)return false;try{return localStorage.getItem("fa_gg")==="1"||localStorage.getItem("fa_gm")==="1"}catch(e){return false}};
+// fetiharenasi.com/oyna sayfası oyunu çerçevede gösterir; Google çerçeve içinde açılmadığı için yönlendirme üst pencerede yapılır
+const gTop=()=>{try{return window.top!==window&&window.top.__faZ?window.top.location:null}catch(e){return null}};
+const gRet=()=>{const t=gTop()||location;return t.origin+t.pathname};
+const gNonce=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/[^A-Za-z0-9]/g,"");
+let GW=null;window.faGsi=(st,v)=>{const w=GW;GW=null;if(w)w(st,v)};
+let GL=null;const gStand=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};
+const gLoad=()=>GL||(GL=new Promise(res=>{if(window.google&&window.google.accounts&&window.google.accounts.id)return res(true);const sc=document.createElement("script"),tm=setTimeout(()=>{GL=null;res(false)},8000);sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>{clearTimeout(tm);res(!!(window.google&&window.google.accounts&&window.google.accounts.id))};sc.onerror=()=>{clearTimeout(tm);GL=null;sc.remove();res(false)};document.head.appendChild(sc)}));
+const gWebOk=async()=>!window.FetihNative&&await gLoad();
+const gHex=async n=>{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n));return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,"0")).join("")};
+let GP=null,GWN="";
+const gCard='<div class="cfb"><b>Google ile Devam Et</b><p>Hesabını seçmek için aşağıdaki düğmeye bas.</p><div id="gwbox" style="display:flex;justify-content:center;min-height:44px;margin:6px 0 10px"></div><div class="tbn"><button class="sk" type="button">Vazgeç</button></div>'+'<button class="gyd" type="button" style="display:none;margin:12px auto 0;padding:8px 12px;background:none;border:0;color:#9db6d3;font:inherit;font-size:12px;text-decoration:underline;opacity:0;pointer-events:none;transition:opacity .4s">Açılmadı mı? Başka yolla devam et</button></div>';
+const gPrep=async()=>{if(GP||!gMode()||window.FetihNative||!(await gLoad())||GP)return;
+ const n=gNonce(),h=await gHex(n);if(GP)return;
+ const e=document.createElement("div");e.className="gwc";e.style.cssText="position:fixed;left:-9999px;top:0;width:320px;visibility:hidden;pointer-events:none";e.innerHTML=gCard;document.body.appendChild(e);
+ const P={e,n,cb:null};GP=P;
+ try{window.google.accounts.id.initialize({client_id:GCID,nonce:h,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:false,callback:r=>{const f=P.cb;if(f)f(r&&r.credential||null)}});window.google.accounts.id.renderButton(e.querySelector("#gwbox"),{type:"standard",theme:"outline",size:"large",text:"continue_with",shape:"pill",width:260,locale:"tr"})}catch(x){e.remove();if(GP===P)GP=null}};
+const gWebTok=async()=>{if(GP&&GP.cb)GP.cb(null);if(!GP)await gPrep();const P=GP;if(!P)throw new Error("Google penceresi hazırlanamadı.");GP=null;
+ return new Promise(res=>{const e=P.e;let dn=0;const end=v=>{if(dn)return;dn=1;P.cb=null;e.remove();GWN=P.n;setTimeout(gPrep,400);res(v)};P.cb=end;
+  e.querySelector(".sk").onclick=()=>end(null);
+  const x=e.querySelector("#gwbox");x.style.pointerEvents="none";setTimeout(()=>{if(!dn)x.style.pointerEvents=""},700);
+  const yd=e.querySelector(".gyd");if(gStand()){yd.style.display="block";yd.onclick=()=>end("yedek");const sh=setTimeout(()=>{if(!dn){yd.style.opacity=".85";yd.style.pointerEvents="auto"}},5000),hd=()=>{clearTimeout(sh);yd.style.opacity="0";yd.style.pointerEvents="none"};window.addEventListener("blur",hd,{once:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)hd()},{once:true})}
+  e.className="cfm gwc";e.style.cssText=""})};
+const gTok0=n=>new Promise((res,rej)=>{if(GW)GW("iptal","");GW=(st,v)=>st==="ok"?res(v):st==="iptal"?res(null):rej(new Error(st==="yok"?"Bu telefonda Google hesabı yok. Telefonun ayarlarından bir Google hesabı ekleyip tekrar dene.":"Google ile giriş yapılamadı ("+v+")."));try{window.FetihNative.gsi(GCID,n)}catch(e){GW=null;rej(e)}});
+const gRedir=async l=>{const o={provider:"google",options:{redirectTo:gRet(),queryParams:{prompt:"select_account"}}},t=gTop();if(t)o.options.skipBrowserRedirect=true;const r=l?await cli().auth.linkIdentity(o):await cli().auth.signInWithOAuth(o);if(r.error)throw new Error(gErr(r.error));if(t)t.assign(r.data.url);return"git"};
+const gTok=n=>gNat()?gTok0(n):gWebTok(n);
+const gErr=e=>{const m=String((e&&(e.msg||e.message||e.error_description||e.error))||e||""),c=String(e&&(e.error_code||e.code)||"")+" "+m;
+ if(/identity_already_exists|already linked/i.test(c))return"Bu Google hesabı başka bir oyun hesabına bağlı. O hesapla girmek için çıkış yapıp Google ile devam et.";
+ if(/manual_linking_disabled|manual linking/i.test(c))return"Google'a bağlama sunucuda henüz açılmadı.";
+ if(/provider_disabled|not enabled|unsupported provider/i.test(c))return"Google ile giriş sunucuda henüz açılmadı.";
+ if(/email_exists|email address already|already registered/i.test(c))return"Bu Google e-postası başka bir oyun hesabında kayıtlı. Destek için Geri Bildirim ekranını kullan.";
+ if(/access_denied/i.test(c))return"";
+ if(/audience|client_id|nonce/i.test(c))return"Google doğrulaması tutmadı. Tekrar dene.";
+ return tr(m)||"Google ile işlem tamamlanamadı."};
+const gOut=()=>{try{if(window.FetihNative&&typeof window.FetihNative.gsOut==="function")window.FetihNative.gsOut()}catch(e){__ce(e)}};
+const GUPD="Google ile giriş için uygulamayı güncellemen gerekiyor.";
+const SB={
+ session:sess,
+ async syncGet(){const r=await cli().auth.getUser();const u=r&&r.data&&r.data.user;return(u&&u.user_metadata&&u.user_metadata.fa)||null},
+ async syncSet(o){const r=await cli().auth.updateUser({data:{fa:o}});if(r.error)throw new Error(r.error.message)},
+ isGuestEmail(e){return String(e||"").endsWith(GDOM)},
+ guestSaved(){const o=gSv();return o?o.n:""},
+ guestOwn(u){const o=gSv();return!!(u&&o&&String(u.email||"")===gEm(o.n))},
+ guestForget(){gSvSet(null)},
+ async guestNew(n){const p=gRnd(),old=gSv();gSvSet({n:String(n).trim(),p});try{await SB.guestSignUp(n,p)}catch(e){gSvSet(old);throw e}return true},
+ async guestResume(){const o=gSv();if(!o)return false;try{await SB.guestSignIn(o.n,o.p);return true}catch(e){if(/yanlış/i.test(String(e&&e.message||e)))gSvSet(null);throw e}},
+ gMode,gHas,gNat,gPrep,
+ gPic(u){const i=gId(u),d=(i&&i.identity_data)||{},m=(u&&u.user_metadata)||{};const p=String(d.picture||d.avatar_url||m.picture||m.avatar_url||"");return/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(p)?p:""},
+ gEmail(u){const i=gId(u);return String((i&&i.identity_data&&i.identity_data.email)||"")},
+ oauthErr(){const o=OAE;OAE=null;return o?{c:o.c,m:o.c==="otp_expired"?"Bağlantının süresi dolmuş.":gErr({error_code:o.c,message:o.d})}:null},
+ async metaSet(o){const r=await cli().auth.updateUser({data:o});if(r.error)throw new Error(r.error.message)},
+ async googleIn(){if(!GCID)throw new Error("Google ile giriş henüz açılmadı.");
+  if(!gNat()&&window.FetihNative)throw new Error(GUPD);
+  if(!gNat()&&!(await gWebOk())){return await gRedir()}
+  let n=gNonce();const t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir();if(!gNat())n=GWN;
+  const r=await cli().auth.signInWithIdToken({provider:"google",token:t,nonce:n});if(r.error)throw new Error(gErr(r.error));nk(r.data.user);return true},
+ async googleLink(){const s=await sess();if(!s)throw new Error("Giriş yapılmamış");if(!GCID)throw new Error("Google ile giriş henüz açılmadı.");
+  if(!gNat()&&window.FetihNative)throw new Error(GUPD);
+  if(!gNat()&&!(await gWebOk())){return await gRedir(1)}
+  let n=gNonce();const t=await gTok(n);if(!t)return false;if(t==="yedek")return await gRedir(1);if(!gNat())n=GWN;let f=null,j={};
+  try{f=await fetch(URL_+"/auth/v1/token?grant_type=id_token",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+s.access_token,"Content-Type":"application/json"},body:JSON.stringify({provider:"google",id_token:t,nonce:n,link_identity:true})});j=await f.json().catch(()=>({}))}catch(e){throw new Error(tr("Failed to fetch"))}
+  if(!f.ok||!j.access_token)throw new Error(gErr(j)||"Google'a bağlanamadı.");
+  const r=await cli().auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(r.error)throw new Error(gErr(r.error));return true},
+ async googleCheck(){const s=await sess(),gi=gId(s&&s.user);if(!gi)throw new Error("Hesap Google'a bağlı değil.");const t=await gTok(gNonce());if(!t)return false;
+  let p={};try{p=JSON.parse(decodeURIComponent(escape(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){__ce(e)}
+  if(!p.sub||String(p.sub)!==String((gi.identity_data&&gi.identity_data.sub)||gi.provider_id||gi.id||""))throw new Error("Bu hesaba bağlı Google hesabını seçmelisin.");return true},
+ async guestSignIn(n,p){try{return await SB.signIn(gEm(n),p)}catch(e){const m=String(e&&e.message||e);throw new Error(/yanlış/i.test(m)?"Kullanıcı adı veya şifre yanlış.":m)}},
+ async guestSignUp(n,p){let r;try{r=await cli().functions.invoke("misafir-kayit",{body:{nick:String(n).trim(),password:p}})}catch(e){throw new Error("Misafir kaydı şu an yapılamıyor. İnternet bağlantını kontrol edip tekrar dene.")}
+  if(r.error){let m="",st=0,raw="";try{st=r.error.context&&r.error.context.status||0;raw=await r.error.context.text();const j=JSON.parse(raw);m=j&&j.error}catch(e){__ce(e)}if(!m){if(st==401||/jwt/i.test(raw))m="Misafir kaydı yapılamadı (sunucu ayarı: fonksiyonda “Verify JWT” kapalı olmalı).";else if(st==404||/not found/i.test(raw))m="Misafir kaydı yapılamadı (sunucuda “misafir-kayit” fonksiyonu bulunamadı).";else if(/Failed to send|FunctionsFetchError|FunctionsRelayError/i.test(String(r.error.name)+" "+String(r.error.message)))m="Misafir kaydı yapılamadı (sunucuya ulaşılamadı).";else m="Misafir kaydı yapılamadı (hata kodu: "+(st||"?")+").";}throw new Error(m)}
+  if(r.data&&r.data.error)throw new Error(r.data.error);return SB.guestSignIn(n,p)},
+ async msgSend(uids,t){const rows=[...new Set(uids)].filter(Boolean).map(u=>({uid:u,msg:String(t).slice(0,500)}));if(!rows.length)return;ok(await cli().from("dev_msgs").insert(rows))},
+ async msgMine(){const s=await sess();if(!s)return[];const r=await cli().from("dev_msgs").select("id,msg,created_at").eq("uid",s.user.id).order("created_at");return r.error?[]:(r.data||[])},
+ async msgDone(ids){if(ids&&ids.length)await cli().from("dev_msgs").delete().in("id",ids)},
+ async signIn(e,p){const r=await cli().auth.signInWithPassword({email:e,password:p});if(r.error)throw new Error(tr(r.error.message));try{nk(r.data.user);const i=await info(r.data.user.id);if(i&&i.nick)localStorage.setItem("fa_nick",i.nick)}catch(e){__ce(e)}return true},
+ async nickFree(n){try{const r=await cli().rpc("nick_free",{n:String(n||"")});if(r.error)return true;return r.data!==false}catch(e){return true}},
+ async signUp(e,p,nick){if(!(await SB.nickFree(nick)))throw new Error(FE.nick_alinmis);const r=await cli().auth.signUp({email:e,password:p,options:{data:{nick},emailRedirectTo:location.origin+location.pathname}});if(r.error)throw new Error(tr(r.error.message));return !!(r.data&&r.data.session)},
+ async reset(e){const r=await cli().auth.resetPasswordForEmail(e);if(r.error)throw new Error(tr(r.error.message));return true},
+ async verifyCode(e,t){const r=await cli().auth.verifyOtp({email:e,token:String(t).trim(),type:"recovery"});if(r.error)throw new Error(tr(r.error.message));return true},
+ async setPassword(pw){const r=await cli().auth.updateUser({password:pw});if(r.error)throw new Error(tr(r.error.message));return true},
+ async deleteAccount(){const r=await cli().rpc("delete_my_account");if(r.error){const m=String(r.error.message||"");throw new Error(/function|schema cache|not find|404/i.test(m)?"Hesap silme için Supabase kurulumu eksik.":"Hesap silinemedi: "+m)}try{await cli().auth.signOut()}catch(e){__ce(e)}gSvSet(null);gOut();wipe();return true},
+ async signOut(){try{await cli().auth.signOut()}catch(e){__ce(e)}gOut();wipe()},
+ async friends(){const r=await cli().rpc("my_friends");if(r.error)throw fe(r.error);return(r.data||[]).map(x=>({id:x.id,nick:x.nick,rel:x.rel,last:x.last_seen?Date.parse(x.last_seen):0,srv:Date.parse(x.srv)||Date.now()}))},
+ async googleBonus(){try{const r=await cli().rpc("claim_google_bonus");return r.error?null:r.data}catch(e){return null}},
+ async myPid(){try{const r=await cli().rpc("my_pid");if(r.error)return"";return/^[A-Z0-9]{7}$/.test(String(r.data||""))?String(r.data):""}catch(e){return""}},
+ async friendAdd(n){{const s=await sess();if(s&&s.user&&SB.isGuestEmail(s.user.email)&&!gHas(s.user))throw new Error(FE.misafir_yasak)}const r=await cli().rpc("friend_request",{n:String(n||"")});if(r.error)throw fe(r.error);return r.data},
+ async friendRespond(u,okk){const r=await cli().rpc("friend_respond",{u,ok:!!okk});if(r.error)throw fe(r.error)},
+ async reportMatch4(mid,ids,gone){const r=await cli().rpc("report_match4",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
+ async reportMatch(mid,ids,gone){const r=await cli().rpc("report_match",{mid,ids,gone:gone||[]});if(r.error)throw fe(r.error);return r.data},
+ async matchResult(mid){const r=await cli().rpc("match_result",{mid});if(r.error)throw fe(r.error);return r.data},
+ async matchJoin(mid,ids){const r=await cli().rpc("match_join",{mid,ids});if(r.error){if(/function|schema cache|not find|404/i.test(r.error.message||""))return false;throw fe(r.error)}return true},
+ async myStats(){const r=await cli().rpc("my_stats");if(r.error)throw fe(r.error);return r.data},
+ async playerCard(u){const r=await cli().rpc("player_card",{u});if(r.error)throw fe(r.error);return r.data},
+ async seasonBoard(){const r=await cli().rpc("season_board");if(r.error)throw fe(r.error);return r.data},
+ async friendBoard(){const r=await cli().rpc("friend_board");if(r.error)throw fe(r.error);return r.data},
+ async looksGet(ids){const r=await cli().rpc("get_looks",{ids});if(r.error)throw fe(r.error);return r.data||[]},
+ async lookSet(a,p,f){let r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null,fr:f||null});if(r.error&&/function|schema cache|not find|404/i.test(String(r.error.message||""))){r=await cli().rpc("set_my_look",{a:a==null?null:a,p:p||null})}if(r.error)throw fe(r.error)},
+ async wallet(){const r=await cli().rpc("my_wallet");if(r.error)throw fe(r.error);return r.data},
+ async adminMode(n){const r=await cli().rpc("set_admin_mode",{nm:!!n});if(r.error)throw fe(r.error);return r.data},
+ async goldPenalty(amt){const r=await cli().rpc("gold_penalty",{amt});if(r.error)throw fe(r.error);return r.data},  async dailyLogin(){const r=await cli().rpc("daily_login");if(r.error)throw fe(r.error);return r.data},  async streakClaim(n){const r=await cli().rpc("streak_claim",{n});if(r.error)throw fe(r.error);return r.data},  async levelsGet(ids){const r=await cli().rpc("get_levels",{ids});if(r.error)throw fe(r.error);return r.data||[]},
+ async xpMe(){const r=await cli().rpc("my_xp");if(r.error)throw fe(r.error);return r.data},
+ async badgeRewards(){try{const r=await cli().rpc("badge_rewards");return r.error?null:r.data}catch(e){return null}},
+ async claimBadges(c,s){const r=await cli().rpc("claim_badges",c?{c,s:s||0}:{});if(r.error)throw fe(r.error);return r.data},
+ async xpEarn(kind,amt,k){const r=await cli().rpc("xp_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
+ async goldEarn(kind,amt,k){const r=await cli().rpc("gold_earn",{kind,amt,k:k||null});if(r.error)throw fe(r.error);return r.data},
+ async setEquipped(slot,item){const r=await cli().rpc("set_equipped",{slot,item:item||""});if(r.error)throw fe(r.error)},
+ async shopState(){try{const r=await cli().rpc("shop_state");return r.error?null:r.data}catch(e){return null}},
+ async shopBuy(item,expect){const r=await cli().rpc("shop_buy",expect==null?{item}:{item,expect});if(r.error)throw fe(r.error);return r.data},
+ async friendRemove(u){const r=await cli().rpc("friend_remove",{u});if(r.error)throw fe(r.error)},  async blkList(){const r=await cli().rpc("my_blocks");if(r.error)throw fe(r.error);return r.data||[]},  async blkAdd(t,n){const r=await cli().rpc("block_player",{t,n:String(n||"").slice(0,16)});if(r.error)throw fe(r.error)},  async blkDel(t){const r=await cli().rpc("unblock_player",{t});if(r.error)throw fe(r.error)},
+ tr
+};
+// ---- db ----
+const snap=(id,d)=>({id,exists:d!=null,data:()=>d});
+const csnap=a=>({docs:a.map(x=>({id:x.id,data:()=>x.d}))});
+const poll=(fn,cb,ms)=>{let last=null,stop=false,busy=false;const run=async()=>{if(stop||busy||document.hidden)return;busy=true;try{const v=await fn(),j=JSON.stringify(v);if(j!==last){last=j;if(!stop)cb(v)}}catch(e){__ce(e)}busy=false};run();const iv=setInterval(run,ms||3000);return()=>{stop=true;clearInterval(iv)}};
+async function info(u){const r=await cli().rpc("player_info",{u});const a=ok(r);return a&&a[0]||null}
+const docs={
+ players:{
+  async get(id){const p=await info(id);return p?{nick:p.nick}:null},
+  async set(id,d){const r=await cli().rpc("set_my_nick",{n:String(d.nick||"")});if(r.error)throw fe(r.error)},
+  async del(id){const r=await cli().rpc("admin_delete_user",{u:id});if(r.error)throw new Error("Hesap silinemedi: "+r.error.message)}
+ },
+ approved:{
+  async get(id){const p=await info(id);if(!p)return null;return{ok:p.status!=="blocked",nick:p.nick}},
+  async set(id,d){ok(await cli().from("profiles").update({status:d.ok?"approved":"blocked"}).eq("id",id))},
+  async del(id){ok(await cli().from("profiles").update({status:"approved"}).eq("id",id))}
+ },
+ feedback:{
+  async get(){return null},
+  async set(id,d){const u=await uid();const r=await cli().from("feedback").insert({uid:u,nick:String(d.n||"").slice(0,16),kind:String(d.k||"oneri").slice(0,10),msg:String(d.t||"").slice(0,600)});if(r.error)throw new Error(r.error.message)},
+  async del(id){ok(await cli().from("feedback").delete().eq("id",id))}
+ },
+ reports:{
+  async get(){return null},
+  async set(id,d){const u=await uid();ok(await cli().from("reports").upsert({qid:+d.i,uid:u,nick:String(d.n||"").slice(0,16),q:String(d.q||"").slice(0,300),note:String(d.note||"").slice(0,200)}))},
+  async del(id){const k=String(id).split("_");ok(await cli().from("reports").delete().eq("qid",+k[0]).eq("uid",k.slice(1).join("_")))}
+ }
+};
+const lists={
+ players:async()=>{let r=await cli().from("profiles").select("id,nick,email,status,created_at,last_seen,play_secs");if(r.error)r=await cli().from("profiles").select("id,nick,email,status,created_at,last_seen");if(r.error)r=await cli().from("profiles").select("id,nick,email,status,created_at");const a=ok(r)||[];return a.map(x=>({id:x.id,d:{nick:x.nick,email:x.email,status:x.status,created:Date.parse(x.created_at)||0,last:Date.parse(x.last_seen)||0,play:+x.play_secs||0}}))},
+ approved:async()=>{const a=ok(await cli().from("profiles").select("id,nick,status"))||[];return a.map(x=>({id:x.id,d:{ok:x.status!=="blocked",nick:x.nick}}))},
+ feedback:async()=>{const a=ok(await cli().from("feedback").select("id,nick,kind,msg,created_at").order("created_at",{ascending:false}))||[];return a.map(x=>({id:x.id,d:{n:x.nick,k:x.kind,t:x.msg,ts:Date.parse(x.created_at)||0}}))},
+ reports:async()=>{const a=ok(await cli().from("reports").select("qid,uid,nick,q,note,created_at"))||[];return a.map(x=>({id:x.qid+"_"+x.uid,d:{i:x.qid,q:x.q,u:x.uid,n:x.nick,ts:Date.parse(x.created_at)||0,note:x.note||""}}))}
+};
+const db={
+ doc(path){const [c,id]=path.split("/"),h=docs[c];if(!h)throw new Error("Bilinmeyen yol: "+path);
+  return{
+   async get(){const d=await h.get(id);return snap(id,d)},
+   async set(d){await h.set(id,d)},
+   async update(d){await h.set(id,d)},
+   async delete(){await(h.del||h.set)(id)},
+   onSnapshot(cb){return poll(async()=>await h.get(id),d=>cb(snap(id,d)),3000)}
+  }},
+ collection(c){const f=lists[c];if(!f)throw new Error("Bilinmeyen koleksiyon: "+c);
+  return{async get(){return csnap(await f())},onSnapshot(cb){return poll(f,a=>cb(csnap(a)),4000)}}}
+};
+// ---- user ----
+const user={
+ async id(){return await uid()},
+ async me(){const s=await sess();if(!s)return null;let adm=false;try{adm=ok(await cli().rpc("is_admin"))===true}catch(e){__ce(e)}return{name:(s.user.user_metadata&&s.user.user_metadata.nick)||(gHas(s.user)?"":s.user.email)||"",isOwner:adm}},
+ async profiles(ids){const o={};try{const a=ok(await cli().from("profiles").select("id,email").in("id",ids))||[];a.forEach(x=>o[x.id]={name:x.email})}catch(e){__ce(e)}return o}
+};
+// ---- room ----
+const rid=()=>Math.random().toString(36).slice(2,10);
+async function join(name){
+ const c=cli(),peer=rid(),by=await uid(),H=[],P=[],seen={},pend={},GRACE=9000;
+ const ch=c.channel(name,{config:{broadcast:{self:true,ack:false},presence:{key:peer}}});
+ ch.on("broadcast",{event:"m"},({payload})=>{if(!payload)return;const me=payload.peer===peer,pr=typeof payload.peer=="string"?netSafe(payload.peer):null,byv=typeof payload.by=="string"?netSafe(payload.by):null,data=netSafe(payload.data);if(pr)seen[pr]=Date.now();H.forEach(f=>{try{f({data,peer:pr,by:byv,isMe:me,sameTab:me})}catch(e){console.error(e)}})});
+ ch.on("presence",{event:"join"},({newPresences})=>{(newPresences||[]).forEach(p=>{if(pend[p.peer]){clearTimeout(pend[p.peer]);delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}}})});
+ ch.on("presence",{event:"leave"},({leftPresences})=>{(leftPresences||[]).forEach(p=>{if(!p||!p.peer||p.peer===peer||pend[p.peer])return;const t0=Date.now();try{window.OLWAIT&&window.OLWAIT(p.peer,1)}catch(e){__ce(e)}pend[p.peer]=setTimeout(()=>{delete pend[p.peer];try{window.OLWAIT&&window.OLWAIT(p.peer,0)}catch(e){__ce(e)}if((seen[p.peer]||0)>t0)return;const left=[{peer:p.peer}];P.forEach(f=>{try{f({left,joined:[]})}catch(e){console.error(e)}})},GRACE)})});
+ let joined=false;try{await new Promise((res,rej)=>{let done=false;const tm=setTimeout(()=>{if(!done){done=true;rej(new Error("zaman aşımı"))}},9000);ch.subscribe(st=>{if(done){if(st==="SUBSCRIBED"&&joined){try{ch.track({peer})}catch(e){__ce(e)}}return}if(st==="SUBSCRIBED"){done=true;clearTimeout(tm);res()}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){done=true;clearTimeout(tm);rej(new Error(st))}})})}catch(e){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(x){__ce(x)}throw e}joined=true;
+ try{await ch.track({peer})}catch(e){__ce(e)}
+ return{
+  peer,
+  async emit(topic,data){const r=await ch.send({type:"broadcast",event:topic,payload:{data,peer,by}});if(r&&r!=="ok")throw new Error(String(r))},
+  on(topic,fn){H.push(fn);return()=>{const i=H.indexOf(fn);if(i>=0)H.splice(i,1)}},
+  onPeers(fn){P.push(fn);return()=>{const i=P.indexOf(fn);if(i>=0)P.splice(i,1)}},
+  presence(){},
+  leave(){Object.keys(pend).forEach(k=>clearTimeout(pend[k]));try{c.removeChannel(ch)}catch(e){__ce(e)}}
+ }
+}
+const room={join};
+const kick=async why=>{try{await cli().auth.signOut({scope:"local"})}catch(e){__ce(e)}wipe();try{showMenu()}catch(e){__ce(e)}try{tstShow(why==="blocked"?"Hesabın engellendi.":"Hesabın silindi, oyundan çıkarıldın.",5000)}catch(e){__ce(e)}};
+const blkUI=async(nick,uidv)=>{if(document.getElementById("blkov"))return;
+ let sent=false;try{sent=localStorage.getItem("fa_blkmsg")===uidv}catch(e){__ce(e)}
+ const e=document.createElement("div");e.id="blkov";
+ e.style.cssText="position:fixed;inset:0;z-index:100000;background:linear-gradient(160deg,#2a0d12,#0b0608);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;pointer-events:auto;font-family:inherit;overflow:hidden;overscroll-behavior:none;touch-action:none";
+ e.innerHTML=`<div id="blkc" style="width:min(440px,100%);max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;text-align:center;box-sizing:border-box"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#e5484d" stroke-width="4.5" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M15 49L49 15"/></svg><div style="font-size:22px;font-weight:900;margin:8px 0 4px;letter-spacing:.5px">Hesabın Engellendi</div><div style="font-size:13px;opacity:.8;line-height:1.4">Bu hesap oyuna erişimden çıkarıldı. Bir yanlışlık olduğunu düşünüyorsan bize mesaj gönderebilirsin. İtirazın haklı bulunursa erişimin açılacak.</div><div id="blkf" style="margin-top:14px">${sent?'<div style="padding:12px;border-radius:12px;background:#ffffff1a;font-size:13px;box-sizing:border-box;width:100%;word-break:break-word;line-height:1.4">Mesajın iletildi. Değerlendirme sonucu bu ekranda yer alacaktır. İtirazın haklı bulunursa erişimin açılacak.</div>':'<textarea id="blkt" maxlength="500" placeholder="Bize ulaşın: mesajını yaz" style="width:100%;box-sizing:border-box;height:84px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;padding:10px;font-size:14px;font-family:inherit;resize:none"></textarea><button id="blks" style="margin-top:8px;width:100%;padding:11px;border-radius:12px;border:0;background:linear-gradient(180deg,#3fbf62,#1f8f43);color:#fff;font-weight:800;font-size:15px">Gönder</button><div id="blke" style="font-size:12px;margin-top:6px;color:#ffb3b3;min-height:14px"></div>'}</div><button id="blko" style="margin-top:12px;padding:9px 18px;border-radius:12px;border:1px solid #ffffff44;background:transparent;color:#fff;font-weight:700">Çıkış Yap</button></div>`;
+ document.body.appendChild(e);
+ {const cd=e.querySelector("#blkc");e.addEventListener("touchmove",ev=>{if(ev.target.closest&&ev.target.closest("textarea"))return;if(cd&&cd.contains(ev.target)&&cd.scrollHeight>cd.clientHeight+1)return;ev.preventDefault()},{passive:false});const fx=()=>{try{window.scrollTo(0,0);document.documentElement.scrollLeft=0;document.body.scrollLeft=0}catch(x){__ce(x)}};e.addEventListener("scroll",fx,true);window.addEventListener("scroll",fx);e.__fx=fx;fx()}
+ const so=e.querySelector("#blko");so.onclick=async()=>{try{await cli().auth.signOut({scope:"local"})}catch(x){__ce(x)}wipe();blkOff();try{showMenu()}catch(x){__ce(x)}};
+ const sb=e.querySelector("#blks");if(sb)sb.onclick=async()=>{const t=String(e.querySelector("#blkt").value||"").trim(),er=e.querySelector("#blke");if(t.length<3){er.textContent="Lütfen mesajını yaz.";return}sb.disabled=true;er.textContent="";try{{const r=await cli().rpc("contact_blocked",{n:String(nick||"").slice(0,16),t:t.slice(0,600)});if(r.error&&!/Zaten/.test(r.error.message||""))throw r.error}try{localStorage.setItem("fa_blkmsg",uidv)}catch(x){__ce(x)}e.querySelector("#blkf").innerHTML='<div style="padding:12px;border-radius:12px;background:#ffffff1a;font-size:13px;box-sizing:border-box;width:100%;word-break:break-word;line-height:1.4">Mesajın iletildi. Değerlendirme sonucu bu ekranda yer alacaktır. İtirazın haklı bulunursa erişimin açılacak.</div>'}catch(x){sb.disabled=false;er.textContent="Mesaj gönderilemedi: "+String(x&&x.message||x).slice(0,160)}}};
+const blkOff=()=>{const e=document.getElementById("blkov");if(e){if(e.__fx)window.removeEventListener("scroll",e.__fx);e.remove()}};
+const blkChk=async()=>{try{const s=await sess();if(!s){blkOff();return}const r=await cli().from("profiles").select("status,nick").eq("id",s.user.id);if(r.error)return;const a=r.data||[];if(a.length&&a[0].status==="blocked"){let nk="";try{nk=localStorage.getItem("fa_nick")||a[0].nick||""}catch(x){nk=a[0].nick||""}try{if(typeof showMenu==="function"&&!document.getElementById("blkov"))showMenu()}catch(x){__ce(x)}blkUI(nk,s.user.id)}else blkOff()}catch(e){__ce(e)}};
+let miss=0,TSV=0;const stSeen=(gone,st)=>{if(gone){if(++miss<3)return;miss=0;kick("deleted")}else{miss=0;if(st==="blocked")blkChk();else blkOff()}};setInterval(async()=>{try{if(document.hidden)return;const s=await sess();if(!s){miss=0;blkOff();return}if(TSV)return;const r=await cli().from("profiles").select("status").eq("id",s.user.id);if(r.error)return;const a=r.data||[];stSeen(!a.length,a.length?a[0].status:null)}catch(e){__ce(e)}},60000);window.setTimeout(blkChk,0);
+const touch=async()=>{try{if(document.visibilityState!=="visible")return;const s=await sess();if(!s)return;const r=await cli().rpc("touch_seen");const d=r&&r.data;if(d&&typeof d==="object"){TSV=1;stSeen(!!d.gone,d.s)}}catch(e){__ce(e)}};setInterval(()=>{if(!document.hidden)touch()},45000);document.addEventListener("visibilitychange",touch);document.addEventListener("pointerdown",()=>{if(Date.now()-(window.__tl2||0)>30000){window.__tl2=Date.now();touch()}},true);
+const boot=()=>{touch();sess().then(async s=>{try{if(s){if(!localStorage.getItem("fa_nick"))nk(s.user);const v=await user.me();localStorage.setItem("fa_adm",v&&v.isOwner?"1":"");localStorage.setItem("fa_bkok",v&&v.isOwner?"1":"")}else{localStorage.removeItem("fa_nick");localStorage.setItem("fa_adm","")}}catch(e){__ce(e)}try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}}).catch(()=>{});try{if(/type=recovery/.test(location.hash))window.__faRecovery=true;cli().auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")window.setTimeout(blkChk,0);if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION"||ev==="USER_UPDATED")window.setTimeout(()=>window.acChk&&window.acChk(),0);if(ev==="PASSWORD_RECOVERY"){window.__faRecovery=true;window.dispatchEvent(new Event("fa-recovery"))}})}catch(e){__ce(e)}};
+if(document.readyState==="complete")boot();else addEventListener("load",boot);
+window.gSeen=j=>{try{const n=j.google?"1":"";if(n!==(localStorage.getItem("fa_gm")||"")){localStorage.setItem("fa_gm",n);window.setTimeout(()=>{window.acChk&&window.acChk();window.acctDraw&&window.acctDraw()},0)}}catch(e){__ce(e)}};
+window.FA_SRV={__supa:SB,async use(n){if(n==="db")return db;if(n==="user")return user;if(n==="room")return room;return null}};
+try{if(typeof acctDraw==="function")acctDraw()}catch(e){__ce(e)}
+})();
+
+/* E-posta doğrulama bağlantısı Android tarayıcıda açılırsa kurulu uygulamaya yönlendir (uygulama yoksa site açık kalır). */
+(()=>{try{const ua=navigator.userAgent;if(!/Android/i.test(ua)||/FetihApp/.test(ua)||!/type=signup/.test(location.hash))return;
+ const u="intent://giris#Intent;scheme=fetiharenasi;package=com.kulivert.fetiharenasi;S.browser_fallback_url="+encodeURIComponent(location.href.split("#")[0])+";end";
+ const bar=()=>{const d=document.createElement("a");d.href=u;d.textContent="Uygulamada Aç";d.style.cssText="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;padding:12px 26px;border-radius:14px;border:1.5px solid #fff8;background:linear-gradient(180deg,#3fbf62,#1f8f43);color:#fff;font:800 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 22px #0009";document.body.appendChild(d)};
+ if(document.body)bar();else addEventListener("DOMContentLoaded",bar);
+ if(!sessionStorage.getItem("fa_app_try")){sessionStorage.setItem("fa_app_try","1");setTimeout(()=>{location.href=u},400)}}catch(e){__ce(e)}})();
