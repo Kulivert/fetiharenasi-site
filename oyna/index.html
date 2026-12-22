@@ -24,13 +24,19 @@ noscript{color:#fff;font:16px system-ui;display:block;padding:40px;text-align:ce
 <noscript>Oyunu oynamak için tarayıcında JavaScript açık olmalı.</noscript>
 <script>
 var f=document.createElement("iframe"),LW=960,LH=540;
+/* Chrome ve Edge: çerçeve "zoom" ile büyütülür, içerik tam çözünürlükte çizilir. transform ile büyütünce harita bulanık kalıyordu.
+   Diğer tarayıcılar eski yöntemde kalır. */
+var UAB=navigator.userAgentData&&navigator.userAgentData.brands,KESKIN=!!(UAB&&UAB.some(function(b){return b.brand==="Chromium"&&+b.version>=128}));
+window.__faKeskin=KESKIN;
 /* Oyun içeride en az 960x540'lık yatay bir ekran görür, kalan büyütme çerçeveye uygulanır. */
 function olc(){
  var W=innerWidth,H=innerHeight,dik=TOUCH&&H>W,z=dik?Math.min(H/LW,W/LH):Math.min(W/LW,H/LH),h=H;
  if(!dik)h=Math.min(H,W*.75);
  window.__faZ=z;
  f.style.width=Math.ceil(W/z)+"px";f.style.height=Math.ceil(h/z)+"px";
- f.style.left="0";f.style.top=Math.round((H-h)/2)+"px";f.style.transform="scale("+z+")";
+  f.style.left="0";
+ if(KESKIN){f.style.zoom=z;f.style.top=(H-h)/2/z+"px"}
+ else{f.style.top=Math.round((H-h)/2)+"px";f.style.transform="scale("+z+")"}
 }
 f.id="o";f.title="Fetih Arenası";f.allow="autoplay; fullscreen; clipboard-write; identity-credentials-get; screen-wake-lock";
 olc();addEventListener("resize",olc);
