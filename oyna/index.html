@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script>
 /* Telefonda oyun doğrudan açılır. Bilgisayar ve tablette aynı oyun, ekrana göre büyütülmüş bir çerçevede gösterilir. */
+/* yükleme göğü Türkiye'nin o anki güneşine göre (oyunun açılış ekranıyla aynı) */
+(function(){var a=(t=>{const r=Math.PI/180,d=t/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*r,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-3.6e-7*d)*r,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),de=Math.asin(Math.sin(e)*Math.sin(L)),h=((18.697374558+24.06570982441908*d)*15+32.86)*r-ra,f=39.93*r;return Math.asin(Math.sin(f)*Math.sin(de)+Math.cos(f)*Math.cos(de)*Math.cos(h))/r})(Date.now());document.documentElement.className=a>10?"acd":a>-6?"acb":"acn"})();
 var TOUCH=matchMedia("(pointer:coarse)").matches;
 if(TOUCH&&Math.min(screen.width,screen.height)<600)location.replace("/oyun/"+location.search+location.hash);
 </script>
@@ -16,6 +18,8 @@ if(TOUCH&&Math.min(screen.width,screen.height)<600)location.replace("/oyun/"+loc
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#0a1730 linear-gradient(180deg,#0b1a3c 0,#33427f 20%,#a95f80 34%,#ffb877 43%,#33406b 44%,#0a1730 100%) no-repeat}
+html.acd,.acd body{background:#123354 linear-gradient(180deg,#1d5596 0,#3f7dbd 20%,#86b1d9 34%,#dbe8f2 43%,#5f8cb5 44%,#123354 100%) no-repeat}
+html.acn,.acn body{background:#050b1a linear-gradient(180deg,#040a1c 0,#0a1737 20%,#152950 34%,#2b4470 43%,#0e1c3a 44%,#050b1a 100%) no-repeat}
 #o{position:absolute;border:0;transform-origin:0 0;background:none}
 noscript{color:#fff;font:16px system-ui;display:block;padding:40px;text-align:center}
 </style>
