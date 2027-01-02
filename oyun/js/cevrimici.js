@@ -113,7 +113,7 @@ function girAc(o){o=o||{};const m=$("menu");if(GR.e){if(o.msg)grEr(o.msg);return
  let bk=0;try{bk=/access_token=|[?&]code=/.test(location.hash+location.search)||Date.now()-(+sessionStorage.getItem("fa_gd")||0)<9e4;sessionStorage.removeItem("fa_gd")}catch(x){__ce(x)}
  const e=document.createElement("div");e.id="gir";if(GR.oyn||window.__gqo)e.className="hiz";GR.oyn=1;
  e.innerHTML=`<div class="gr-n" aria-hidden="true">${gkHTML()}<div class="gr-d"></div></div>
-<div class="gr-l"><svg viewBox="-34 -34 68 68" aria-hidden="true">${GCD}${GCI.kilic}</svg><h1 aria-label="Fetih Arenası"><b aria-hidden="true">${GRH("FETİH")}</b> <b aria-hidden="true">${GRH("ARENASI")}</b></h1><hr></div><div class="gr-a"></div><div class="mver">${document.title.replace(/^.*[–-]\s*/,"")}</div>`;
+<div class="gr-l"><svg viewBox="-34 -34 68 68" aria-hidden="true">${GCD}${GCI.kilic}</svg><h1 aria-label="Fetih Arenası"><b aria-hidden="true">${GRH("FETİH")}</b> <b aria-hidden="true">${GRH("ARENASI")}</b></h1><hr></div><div class="gr-a"></div>`;
  const kb=v=>{if(matchMedia("(pointer:coarse)").matches)e.classList.toggle("kb",v)};let kt=0;e.addEventListener("focusin",ev=>{if(ev.target.matches("input")){clearTimeout(kt);kb(true)}});e.addEventListener("focusout",()=>{clearTimeout(kt);kt=setTimeout(()=>kb(false),180)});
  document.body.appendChild(e);GR.e=e;gkKoy();
  const om=o.msg||(window.__otk?"Oturumun kapandı. Yeniden giriş yap.":"");window.__otk=0;grAdim(bk?"yuk":"sec",om);if(bk)setTimeout(()=>{if(GR.e===e&&e.dataset.s=="yuk"&&!GR.b&&!$("gacv"))grAdim("sec")},9000);
@@ -1246,7 +1246,7 @@ window.faBld=(st,v)=>{
  if(st==="ok"){BLT=String(v||"");BLS=0;bldYaz()}
  else if(st==="red"||st==="hata"){BLT="";const a=BLS;BLS=0;if(st==="red")bldSil();if(a){bldKoy("fa_bld",0);bldCiz();if(st==="red"){toast("Bildirimlere telefonun ayarlarından izin ver.");if(a===2)bldIs("ayar")}else toast("Bildirimler bu telefonda açılamadı.")}}
  else if(st==="yeni")bldIs("ac");
- else if(st==="ac"){try{const o=JSON.parse(v);if(o&&typeof o==="object")BLA={o,z:Date.now()}}catch(e){__ce(e)}bldBak()}};
+ else if(st==="ac"){try{const o=JSON.parse(v);if(o&&typeof o==="object")BLA={o,z:window.__dvt=Date.now()}}catch(e){__ce(e)}bldBak()}};
 // kimliği sunucuya yazar; değişmediyse haftada bir yeniler
 async function bldYaz(){const u=WAL.u,h=bldSec()!==1,e=bldOku("fa_blk",null),sb=SBX();if(!BLT||!u||!bldSec()||BLY||Date.now()<BLN||!sb||!sb.bildirimKayit||!agAcik())return;if(e&&e.u===u&&e.k===BLT&&e.h===h&&Date.now()-e.z<6048e5)return;
  BLY=1;try{const k=BLT;await sb.bildirimKayit(k,h);bldKoy("fa_blk",{u,k,h,z:Date.now()})}catch(x){BLN=Date.now()+6e5;__ce(x)}finally{BLY=0}}
@@ -1987,7 +1987,7 @@ function joinScreen0(msg){
 function odaYok(msg,f){const b=shell("Oturuma Devam Et","",bosD(BOI.ag,"Oyuna Bağlanılamadı",esc(msg))+(f?btn("↻","Tekrar Dene","","main"):"")+btn("‹","Menüye Dön"));wire(b,f?[f,back]:[back])}
 // sunucunun kabul etmediği giriş
 const ODH={yok:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",cikti:"Oda bulunamadı. Kodu kontrol edip yeniden dene.",atildi:"Bu odadan çıkarıldın.",dolu:"Oda dolu.",basladi:"Oyun çoktan başladı.",sifre_gerek:"Bu oda şifreli. Oda şifresini de yaz.",sifre:"Oda şifresi yanlış.",cok_fazla:"Çok fazla deneme yaptın. Birkaç dakika sonra yeniden dene.",teslim:"Bu maçta teslim oldun, geri dönemezsin."},
- surMsg=v=>"Sürümler eşleşmiyor (oda: v"+(v||"?")+", sen: v"+VER+"). Odaya katılan tüm oyuncuların oyunu güncel sürümde olduğundan emin olun.";
+ surMsg=v=>"Sürümler eşleşmiyor (oda: v"+(v||"?")+", sen: v"+VER+"). Oyunu kapatıp yeniden açan oyuncu güncel sürüme geçer.";
 // rs: oturuma dönüş ya da davet, r0: eşleşmenin kurduğu oda
 async function joinRoom(code,pw,rs,r0){GV=r0?{df:QDF,bj:QBJ}:{df:1,bj:0};RSM=!!rs;if(!rs)sessSet(null);SESS=r0?{c:r0.kod,pw:"",t:Date.now()}:{c:code,pw:pw||"",t:Date.now()};sessTut();
  const j=++JG;wire(rshell("Bağlanıyor",rs?"Oyununa dönülüyor":r0?"Eşleşen oyuncularla":"Oda "+code.toUpperCase(),`<div class="rwt"><i class="rsp"></i><span>Odaya bağlanılıyor…</span></div>${btn("‹","Vazgeç")}`),[()=>{back()}]);
